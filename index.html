@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTMLパズル — コードを正しく並べろ！</title>
+  <meta name="description" content="バラバラになったHTMLタグを正しい順番に並べるパズルゲーム。HTML学習にも最適！">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- START SCREEN -->
+  <div id="screen-start" class="screen active">
+    <div class="bg-grid"></div>
+    <div class="start-wrapper">
+      <div class="start-logo">
+        <span class="bracket">&lt;</span>
+        <span class="logo-main">HTML</span>
+        <span class="logo-accent">パズル</span>
+        <span class="bracket">/&gt;</span>
+      </div>
+      <p class="start-sub">バラバラになったHTMLタグを<br>正しい順番に並べろ！</p>
+      <button id="btn-start" class="btn-primary">🎮 ゲームスタート</button>
+      <div class="howto-card">
+        <h3>遊び方</h3>
+        <ol>
+          <li>コードブロックを<strong>ドラッグ＆ドロップ</strong>で並べ替える</li>
+          <li>HTMLとして正しい順序に並べる</li>
+          <li>「答え合わせ」ボタンで確認する</li>
+          <li>早いほど⭐が多くもらえる！</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL SELECT SCREEN -->
+  <div id="screen-levels" class="screen">
+    <div class="bg-grid"></div>
+    <div class="levels-wrapper">
+      <h2 class="screen-title">レベル選択</h2>
+      <div class="levels-grid" id="levels-grid"></div>
+      <button id="btn-levels-back" class="btn-secondary">← タイトルへ</button>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="screen-game" class="screen">
+    <div class="game-header">
+      <button id="btn-game-back" class="btn-icon">←</button>
+      <div class="game-meta">
+        <span id="game-level-name" class="game-level-name">Level 1</span>
+        <span class="meta-div">|</span>
+        <span id="game-timer" class="game-timer">⏱ 00:00</span>
+      </div>
+      <button id="btn-hint" class="btn-icon">💡</button>
+    </div>
+    <div class="game-body">
+      <div id="puzzle-container" class="puzzle-container"></div>
+    </div>
+    <div class="game-footer">
+      <button id="btn-check" class="btn-check">✓ 答え合わせ</button>
+      <button id="btn-shuffle" class="btn-tool">🔀 シャッフル</button>
+      <button id="btn-reset" class="btn-tool">↺ リセット</button>
+    </div>
+    <div id="hint-panel" class="overlay-panel hidden">
+      <div class="panel-card">
+        <span class="panel-icon">💡</span>
+        <p id="hint-text"></p>
+        <button id="btn-close-hint" class="btn-secondary small">閉じる</button>
+      </div>
+    </div>
+    <div id="wrong-panel" class="overlay-panel hidden">
+      <div class="panel-card wrong">
+        <span class="panel-icon" id="wrong-icon">❌</span>
+        <p id="wrong-message">まだ順番が違います！<br>もう一度考えてみよう 💪</p>
+        <button id="btn-close-wrong" class="btn-secondary small">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAILED SCREEN -->
+  <div id="screen-failed" class="screen">
+    <div class="failed-wrapper">
+      <div class="failed-emoji" id="failed-emoji">💀</div>
+      <h2 class="failed-title">チャレンジ失敗！</h2>
+      <p class="failed-sub">5回間違えました…<br>正解はこちらです👇</p>
+      <div class="answer-box">
+        <h3>✅ 正しい順番</h3>
+        <div id="correct-answer-list" class="correct-answer-list"></div>
+      </div>
+      <div class="result-btns">
+        <button id="btn-failed-retry" class="btn-primary">もう一度 🔄</button>
+        <button id="btn-failed-home" class="btn-secondary">レベル選択へ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="screen-result" class="screen">
+    <div class="result-wrapper">
+      <div class="result-emoji" id="result-emoji">🎉</div>
+      <h2 id="result-title">クリア！</h2>
+      <div class="result-stars" id="result-stars"></div>
+      <p id="result-time-text" class="result-time"></p>
+      <div class="preview-box">
+        <h3>📺 レンダリングプレビュー</h3>
+        <iframe id="preview-iframe" class="preview-frame" sandbox="allow-same-origin"></iframe>
+      </div>
+      <div class="result-btns">
+        <button id="btn-next" class="btn-primary">次のレベル →</button>
+        <button id="btn-retry" class="btn-secondary">もう一度</button>
+        <button id="btn-home" class="btn-secondary">ホームへ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
