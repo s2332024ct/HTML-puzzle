@@ -297,6 +297,7 @@ body {
   align-items: center;
   gap: 12px;
   position: relative;
+  touch-action: none;
 }
 .piece:active { cursor: grabbing; }
 .piece:hover {

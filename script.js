@@ -121,6 +121,7 @@ let timerInterval = null;
 let savedStars = [0, 0, 0, 0];
 let checkCount = 0;
 let dragged = null;
+let touchDragged = null;
 
 // ===== SCREEN MANAGEMENT =====
 function showScreen(id) {
@@ -246,6 +247,12 @@ function renderPieces() {
     piece.addEventListener('dragover', onDragOver);
     piece.addEventListener('dragleave', onDragLeave);
     piece.addEventListener('drop', onDrop);
+
+    // Touch events
+    piece.addEventListener('touchstart', onTouchStart, { passive: false });
+    piece.addEventListener('touchmove', onTouchMove, { passive: false });
+    piece.addEventListener('touchend', onTouchEnd);
+
     container.appendChild(piece);
   });
 }
@@ -297,6 +304,49 @@ function onDragLeave() {
 function onDrop(e) {
   e.preventDefault();
   this.classList.remove('drag-over');
+}
+
+// ===== TOUCH DRAG & DROP =====
+function onTouchStart(e) {
+  if (e.touches.length > 1) return;
+  touchDragged = this;
+  this.classList.add('dragging');
+}
+
+function onTouchMove(e) {
+  if (!touchDragged) return;
+  const touch = e.touches[0];
+  
+  // Find element under touch coordinates
+  const targetEl = document.elementFromPoint(touch.clientX, touch.clientY);
+  if (!targetEl) return;
+  
+  // Find closest piece element
+  const piece = targetEl.closest('.piece');
+  if (piece && piece !== touchDragged) {
+    const container = document.getElementById('puzzle-container');
+    const pieces = [...container.querySelectorAll('.piece')];
+    const fromIdx = pieces.indexOf(touchDragged);
+    const toIdx = pieces.indexOf(piece);
+    
+    if (fromIdx < toIdx) {
+      container.insertBefore(touchDragged, piece.nextSibling);
+    } else {
+      container.insertBefore(touchDragged, piece);
+    }
+    updatePieceNumbers();
+  }
+  
+  // Prevent scrolling
+  e.preventDefault();
+}
+
+function onTouchEnd(e) {
+  if (!touchDragged) return;
+  touchDragged.classList.remove('dragging');
+  touchDragged = null;
+  updateOrderFromDOM();
+  updatePieceNumbers();
 }
 
 function updateOrderFromDOM() {
